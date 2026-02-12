@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.88);
+  background: #f5f5f5;
+}
+
+#root {
+  min-width: 520px;
+  min-height: 600px;
+}
+
+.app {
+  width: 100%;
+}
+
+.demand-list-card {
+  background: #F5F6F9;
+}
+
+.demand-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.demand-list-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.88);
+  margin: 0;
+}
+
+.demand-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demand-empty {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  padding: 24px 0;
+  text-align: center;
+}
+
+.demand-card {
+  border-radius: 6px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.demand-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transform: translateY(-3px);
+}
+
+.demand-card + .demand-card {
+  margin-top: 0;
+}
+
+.demand-card-inner {
+  position: relative;
+  padding-right: 24px;
+}
+
+.demand-card-delete {
+  position: absolute;
+  bottom: -14px;
+  right: -6px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease, color 0.2s ease, background 0.2s ease;
+  pointer-events: none;
+}
+
+.demand-card:hover .demand-card-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.demand-card-delete:hover {
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.08);
+}
+
+.demand-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.demand-field:last-child {
+  margin-bottom: 0;
+}
+
+.demand-field-label {
+  flex-shrink: 0;
+  color: rgba(0, 0, 0, 0.65);
+  min-width: 56px;
+}
+
+.demand-field-value {
+  min-width: 0;           
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.demand-field-copyable,
+.demand-field-link,
+.demand-field-editable {
+  cursor: pointer;
+}
+
+.demand-field-copyable:hover,
+.demand-field-link:hover,
+.demand-field-editable:hover {
+  color: #1677ff;
+}
+
+.demand-field-copyable:focus-visible,
+.demand-field-link:focus-visible,
+.demand-field-editable:focus-visible {
+  outline: 1px solid #1677ff;
+  outline-offset: 2px;
+}
+
+.demand-progress-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 200px;
+}

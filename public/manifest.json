@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "需求管理",
+  "version": "1.0.0",
+  "description": "轻量级需求管理，快速查找 PRD、TB、分支名称",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "需求管理"
+  },
+  "permissions": ["storage", "tabs"]
+}
