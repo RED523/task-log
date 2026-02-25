@@ -35,9 +35,45 @@ function App() {
     message.success('添加成功')
   }
 
-  const handleUpdateDemand = (id: string, progress: string) => {
+  const handleUpdateDemandProgress = (id: string, progress: string) => {
     const newDemands = demands.map((d) =>
       d.id === id ? { ...d, progress } : d
+    )
+    setDemands(newDemands)
+    saveDemands(newDemands)
+    message.success('更新成功')
+  }
+
+  const handleUpdateDemandName = (id: string, name: string) => {
+    const newDemands = demands.map((d) =>
+      d.id === id ? { ...d, name } : d
+    )
+    setDemands(newDemands)
+    saveDemands(newDemands)
+    message.success('更新成功')
+  }
+
+  const handleUpdateDemandBranchName = (id: string, branchName: string) => {
+    const newDemands = demands.map((d) =>
+      d.id === id ? { ...d, branchName } : d
+    )
+    setDemands(newDemands)
+    saveDemands(newDemands)
+    message.success('更新成功')
+  }
+
+  const handleUpdateDemandTb = (id: string, tb: string) => {
+    const newDemands = demands.map((d) =>
+      d.id === id ? { ...d, tb } : d
+    )
+    setDemands(newDemands)
+    saveDemands(newDemands)
+    message.success('更新成功')
+  }
+
+  const handleUpdateDemandPrd = (id: string, prd: string) => {
+    const newDemands = demands.map((d) =>
+      d.id === id ? { ...d, prd } : d
     )
     setDemands(newDemands)
     saveDemands(newDemands)
@@ -78,9 +114,17 @@ function App() {
                 <DemandCard
                   key={demand.id}
                   demand={demand}
-                  onProgressChange={(progress) =>
-                    handleUpdateDemand(demand.id, progress)
+                  onNameChange={(name) =>
+                    handleUpdateDemandName(demand.id, name)
                   }
+                  onProgressChange={(progress) =>
+                    handleUpdateDemandProgress(demand.id, progress)
+                  }
+                  onBranchNameChange={(branchName) =>
+                    handleUpdateDemandBranchName(demand.id, branchName)
+                  }
+                  onTbChange={(tb) => handleUpdateDemandTb(demand.id, tb)}
+                  onPrdChange={(prd) => handleUpdateDemandPrd(demand.id, prd)}
                   onDelete={() => handleDeleteDemand(demand.id)}
                 />
               ))

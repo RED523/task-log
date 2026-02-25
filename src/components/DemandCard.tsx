@@ -1,90 +1,53 @@
 import { useState, useCallback } from 'react'
-import { Card, Input, message } from 'antd'
+import { Card, Input } from 'antd'
 import { DeleteOutlined } from '@ant-design/icons'
 import type { Demand } from '../types'
 
 interface DemandCardProps {
   demand: Demand
+  onNameChange: (name: string) => void
   onProgressChange: (progress: string) => void
+  onBranchNameChange: (branchName: string) => void
+  onTbChange: (tb: string) => void
+  onPrdChange: (prd: string) => void
   onDelete: () => void
 }
 
-function isUrl(str: string): boolean {
-  return /^https?:\/\//i.test(str.trim())
-}
-
-function CopyableField({
-  label,
-  value,
-  onCopy,
-}: {
-  label: string
-  value: string
-  onCopy: () => void
-}) {
-  if (!value) return null
-  return (
-    <div className="demand-field">
-      <span className="demand-field-label">{label}:</span>
-      <span
-        className="demand-field-value demand-field-copyable"
-        onClick={onCopy}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && onCopy()}
-      >
-        {value.length > 40 ? `${value.slice(0, 40)}...` : value}
-      </span>
-    </div>
-  )
-}
-
-function LinkField({
-  label,
-  value,
-}: {
-  label: string
-  value: string
-}) {
-  if (!value) return null
-  const canOpen = isUrl(value)
-
-  const handleClick = () => {
-    if (canOpen) {
-      chrome.tabs.create({ url: value })
-    }
-  }
-
-  return (
-    <div className="demand-field">
-      <span className="demand-field-label">{label}:</span>
-      <span
-        className={`demand-field-value ${canOpen ? 'demand-field-link' : ''}`}
-        onClick={canOpen ? handleClick : undefined}
-        role={canOpen ? 'button' : undefined}
-        tabIndex={canOpen ? 0 : undefined}
-        onKeyDown={
-          canOpen ? (e) => e.key === 'Enter' && handleClick() : undefined
-        }
-      >
-        {value}
-      </span>
-    </div>
-  )
-}
-
-function DemandCard({ demand, onProgressChange, onDelete }: DemandCardProps) {
+function DemandCard({
+  demand,
+  onNameChange,
+  onProgressChange,
+  onBranchNameChange,
+  onTbChange,
+  onPrdChange,
+  onDelete,
+}: DemandCardProps) {
+  const [editingName, setEditingName] = useState(false)
+  const [nameValue, setNameValue] = useState(demand.name)
   const [editingProgress, setEditingProgress] = useState(false)
   const [progressValue, setProgressValue] = useState(demand.progress)
+  const [editingBranchName, setEditingBranchName] = useState(false)
+  const [branchNameValue, setBranchNameValue] = useState(demand.branchName ?? '')
+  const [editingTb, setEditingTb] = useState(false)
+  const [tbValue, setTbValue] = useState(demand.tb ?? '')
+  const [editingPrd, setEditingPrd] = useState(false)
+  const [prdValue, setPrdValue] = useState(demand.prd ?? '')
 
-  const handleCopyName = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(demand.name)
-      message.success('已复制到剪贴板')
-    } catch {
-      message.error('复制失败')
+  const handleNameBlur = useCallback(() => {
+    setEditingName(false)
+    const trimmed = nameValue.trim()
+    if (trimmed !== demand.name) {
+      onNameChange(trimmed || demand.name)
+    } else if (!trimmed) {
+      setNameValue(demand.name)
     }
-  }, [demand.name])
+  }, [nameValue, demand.name, onNameChange])
+
+  const handleNameKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      (e.target as HTMLInputElement).blur()
+    }
+  }
 
   const handleProgressBlur = useCallback(() => {
     setEditingProgress(false)
@@ -102,10 +65,84 @@ function DemandCard({ demand, onProgressChange, onDelete }: DemandCardProps) {
     }
   }
 
+  const handleBranchNameBlur = useCallback(() => {
+    setEditingBranchName(false)
+    const trimmed = branchNameValue.trim()
+    const current = demand.branchName ?? ''
+    if (trimmed !== current) {
+      onBranchNameChange(trimmed)
+    } else {
+      setBranchNameValue(demand.branchName ?? '')
+    }
+  }, [branchNameValue, demand.branchName, onBranchNameChange])
+
+  const handleBranchNameKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      (e.target as HTMLInputElement).blur()
+    }
+  }
+
+  const handleTbBlur = useCallback(() => {
+    setEditingTb(false)
+    const trimmed = tbValue.trim()
+    const current = demand.tb ?? ''
+    if (trimmed !== current) {
+      onTbChange(trimmed)
+    } else {
+      setTbValue(demand.tb ?? '')
+    }
+  }, [tbValue, demand.tb, onTbChange])
+
+  const handleTbKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      (e.target as HTMLInputElement).blur()
+    }
+  }
+
+  const handlePrdBlur = useCallback(() => {
+    setEditingPrd(false)
+    const trimmed = prdValue.trim()
+    const current = demand.prd ?? ''
+    if (trimmed !== current) {
+      onPrdChange(trimmed)
+    } else {
+      setPrdValue(demand.prd ?? '')
+    }
+  }, [prdValue, demand.prd, onPrdChange])
+
+  const handlePrdKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      (e.target as HTMLInputElement).blur()
+    }
+  }
+
   return (
     <Card size="small" className="demand-card">
       <div className="demand-card-inner">
-        <CopyableField label="名称" value={demand.name} onCopy={handleCopyName} />
+        <div className="demand-field">
+          <span className="demand-field-label">名称:</span>
+          {editingName ? (
+            <Input
+              size="small"
+              value={nameValue}
+              onChange={(e) => setNameValue(e.target.value)}
+              onBlur={handleNameBlur}
+              onKeyDown={handleNameKeyDown}
+              autoFocus
+              className="demand-name-input"
+            />
+          ) : (
+            <span
+              className="demand-field-value demand-field-editable"
+              onClick={() => setEditingName(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && setEditingName(true)}
+            >
+              {demand.name || '未命名'}
+            </span>
+          )}
+        </div>
         <div className="demand-field">
           <span className="demand-field-label">进度:</span>
           {editingProgress ? (
@@ -130,9 +167,80 @@ function DemandCard({ demand, onProgressChange, onDelete }: DemandCardProps) {
             </span>
           )}
         </div>
-        <LinkField label="分支名称" value={demand.branchName} />
-        <LinkField label="TB" value={demand.tb} />
-        <LinkField label="PRD" value={demand.prd} />
+        <div className="demand-field">
+          <span className="demand-field-label">分支名称:</span>
+          {editingBranchName ? (
+            <Input
+              size="small"
+              value={branchNameValue}
+              onChange={(e) => setBranchNameValue(e.target.value)}
+              onBlur={handleBranchNameBlur}
+              onKeyDown={handleBranchNameKeyDown}
+              autoFocus
+              className="demand-branch-name-input"
+            />
+          ) : (
+            <span
+              className="demand-field-value demand-field-editable"
+              onClick={() => setEditingBranchName(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) =>
+                e.key === 'Enter' && setEditingBranchName(true)
+              }
+            >
+              {demand.branchName || '未填写'}
+            </span>
+          )}
+        </div>
+        <div className="demand-field">
+          <span className="demand-field-label">TB:</span>
+          {editingTb ? (
+            <Input
+              size="small"
+              value={tbValue}
+              onChange={(e) => setTbValue(e.target.value)}
+              onBlur={handleTbBlur}
+              onKeyDown={handleTbKeyDown}
+              autoFocus
+              className="demand-tb-input"
+            />
+          ) : (
+            <span
+              className="demand-field-value demand-field-editable"
+              onClick={() => setEditingTb(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && setEditingTb(true)}
+            >
+              {demand.tb || '未填写'}
+            </span>
+          )}
+        </div>
+        <div className="demand-field">
+          <span className="demand-field-label">PRD:</span>
+          {editingPrd ? (
+            <Input
+              size="small"
+              value={prdValue}
+              onChange={(e) => setPrdValue(e.target.value)}
+              onBlur={handlePrdBlur}
+              onKeyDown={handlePrdKeyDown}
+              autoFocus
+              className="demand-prd-input"
+            />
+          ) : (
+            <span
+              className="demand-field-value demand-field-editable"
+              onClick={() => setEditingPrd(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === 'Enter' && setEditingPrd(true)}
+            >
+              {demand.prd || '未填写'}
+            </span>
+          )}
+        </div>
         <button
           type="button"
           className="demand-card-delete"
