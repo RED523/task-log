@@ -3,9 +3,19 @@
   "name": "需求管理",
   "version": "1.0.0",
   "description": "轻量级需求管理，快速查找 PRD、TB、分支名称",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
   "action": {
     "default_popup": "index.html",
-    "default_title": "需求管理"
+    "default_title": "需求管理",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
   },
   "permissions": ["storage", "tabs"]
 }
