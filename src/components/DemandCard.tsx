@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import { Card, Input } from 'antd'
 import { DeleteOutlined } from '@ant-design/icons'
 import type { Demand } from '../types'
+import { PROGRESS_STATUS_COLORS } from '../config'
 
 interface DemandCardProps {
   demand: Demand
@@ -162,6 +163,11 @@ function DemandCard({
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && setEditingProgress(true)}
+              style={
+                demand.progress && PROGRESS_STATUS_COLORS[demand.progress]
+                  ? { color: PROGRESS_STATUS_COLORS[demand.progress] }
+                  : undefined
+              }
             >
               {demand.progress || '未开始'}
             </span>
